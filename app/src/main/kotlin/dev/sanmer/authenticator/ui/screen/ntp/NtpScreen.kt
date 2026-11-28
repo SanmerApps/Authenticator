@@ -1,5 +1,6 @@
 package dev.sanmer.authenticator.ui.screen.ntp
 
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
@@ -27,6 +28,7 @@ fun NtpScreen(
     val preference = LocalPreference.current
     val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior()
 
+    @OptIn(ExperimentalMaterial3Api::class)
     when (val bs = viewModel.bottomSheet) {
         BottomSheet.None -> {}
         BottomSheet.Custom -> CustomBottomSheet(

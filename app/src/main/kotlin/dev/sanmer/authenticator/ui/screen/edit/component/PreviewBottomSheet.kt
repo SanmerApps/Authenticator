@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.SheetState
@@ -28,6 +29,7 @@ import dev.sanmer.authenticator.ui.screen.home.component.AuthItem
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 
+@ExperimentalMaterial3Api
 @Composable
 fun PreviewBottomSheet(
     onClose: () -> Unit,

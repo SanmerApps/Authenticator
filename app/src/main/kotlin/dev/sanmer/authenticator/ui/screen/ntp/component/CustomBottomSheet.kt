@@ -10,6 +10,7 @@ import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedTextField
@@ -34,6 +35,7 @@ import dev.sanmer.authenticator.datastore.compose.LocalPreference
 import dev.sanmer.authenticator.ui.ktx.bottom
 import kotlinx.coroutines.launch
 
+@ExperimentalMaterial3Api
 @Composable
 fun CustomBottomSheet(
     onClose: () -> Unit,

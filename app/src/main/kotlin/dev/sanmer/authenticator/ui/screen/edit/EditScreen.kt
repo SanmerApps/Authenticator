@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.plus
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
@@ -79,6 +80,7 @@ private fun SharedTransitionScope.EditContent(
 ) {
     val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior()
 
+    @OptIn(ExperimentalMaterial3Api::class)
     when (val bs = viewModel.bottomSheet) {
         BottomSheet.None -> {}
         is BottomSheet.Preview -> PreviewBottomSheet(
