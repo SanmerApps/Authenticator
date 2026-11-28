@@ -5,6 +5,7 @@ import dev.sanmer.authenticator.database.model.Auth
 import dev.sanmer.authenticator.database.model.AuthProperties
 import dev.sanmer.authenticator.model.OtpUri.Default.toOtpUri
 import dev.sanmer.authenticator.model.otp.Totp
+import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.decodeFromStream
@@ -12,6 +13,7 @@ import kotlinx.serialization.json.encodeToStream
 import java.io.InputStream
 import java.io.OutputStream
 
+@OptIn(ExperimentalSerializationApi::class)
 @Serializable
 data class AuthSet(
     val totp: List<Totp>

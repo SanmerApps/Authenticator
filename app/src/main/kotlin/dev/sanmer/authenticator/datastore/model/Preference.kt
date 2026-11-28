@@ -1,9 +1,11 @@
 package dev.sanmer.authenticator.datastore.model
 
 import dev.sanmer.auth.ntp.NtpServer
+import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.protobuf.ProtoNumber
 
+@OptIn(ExperimentalSerializationApi::class)
 @Serializable
 data class Preference(
     @ProtoNumber(1)

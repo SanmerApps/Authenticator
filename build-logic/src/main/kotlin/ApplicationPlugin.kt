@@ -41,7 +41,6 @@ class ApplicationPlugin : Plugin<Project> {
         extensions.configure<KotlinAndroidProjectExtension> {
             compilerOptions {
                 languageVersion.set(kotlinVersion)
-                optIn.add("kotlinx.serialization.ExperimentalSerializationApi",)
             }
         }
     }
