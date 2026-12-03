@@ -41,7 +41,7 @@ class NtpViewModel(
     private val clocks = mutableStateMapOf<String, LoadData<NtpClock>>()
 
     val list by derivedStateOf {
-        _list.sortedBy { (_, server) ->
+        _list.sortedBy { (val server = second) ->
             clock(server.address).getOrElse({ it.rtt }, Duration::INFINITE)
         }
     }
@@ -60,14 +60,14 @@ class NtpViewModel(
         if (address.isNotEmpty()) {
             val server = NtpServer.Custom(address).also(::sync)
             if (_list.size == Ntp.entries.size) {
-                val (_, old) = _list[_list.lastIndex]
+                (val old = second) = _list[_list.lastIndex]
                 clocks.remove(old.address)
                 _list[_list.lastIndex] = Ntp.Custom to server
             } else {
                 _list.add(Ntp.Custom to server)
             }
         } else if (_list.size == Ntp.entries.size) {
-            val (_, old) = _list.removeAt(_list.lastIndex)
+            (val old = second) = _list.removeAt(_list.lastIndex)
             clocks.remove(old.address)
         }
     }
@@ -85,7 +85,7 @@ class NtpViewModel(
 
     private fun syncAll() {
         viewModelScope.launch {
-            _list.map { (_, server) ->
+            _list.map { (val server = second) ->
                 async {
                     clocks[server.address] = LoadData.Loading
                     clocks[server.address] = loadData {

@@ -51,8 +51,11 @@ class MainActivity : ComponentActivity(), AndroidScopeComponent {
         }
     }
 
-    private fun toEdit(uri: Uri) = runCatching {
-        backStack.add(Screen.Edit(otpUri = uri.toOtpUri()))
+    private fun toEdit(uri: Uri) {
+        try {
+            backStack.add(Screen.Edit(otpUri = uri.toOtpUri()))
+        } catch (_: Throwable) {
+        }
     }
 
     override fun onNewIntent(intent: Intent) {

@@ -59,7 +59,7 @@ fun QrcodeBottomSheet(
             .padding(15.dp),
         verticalArrangement = Arrangement.spacedBy(15.dp)
     ) {
-        qrcode.onSuccess { (content, bitmap) ->
+        qrcode.onSuccess { [content, bitmap] ->
             Image(
                 bitmap = bitmap,
                 contentDescription = null,

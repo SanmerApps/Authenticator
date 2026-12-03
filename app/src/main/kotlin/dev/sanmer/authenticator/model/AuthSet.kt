@@ -56,11 +56,12 @@ data class AuthSet(
         fun decodeFromUri(input: InputStream): AuthSet {
             val totp = mutableListOf<Totp>()
             input.bufferedReader().forEachLine {
-                runCatching {
+                try {
                     val otpUri = Uri.parse(it).toOtpUri()
                     when (otpUri.type) {
                         OtpUri.Type.TOTP -> totp.add(Totp(otpUri))
                     }
+                } catch (_: Throwable) {
                 }
             }
             return AuthSet(

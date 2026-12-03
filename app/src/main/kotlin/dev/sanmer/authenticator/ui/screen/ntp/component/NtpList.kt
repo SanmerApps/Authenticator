@@ -34,8 +34,8 @@ fun NtpList(
 ) {
     items(
         items = list,
-        key = { (ntp, _) -> ntp }
-    ) { (ntp, server) ->
+        key = { [ntp] -> ntp }
+    ) { [ntp, server] ->
         NtpItem(
             ntp = ntp,
             server = server,

@@ -37,8 +37,8 @@ fun TypeItem(
 ) = IconRow(
     leadingIcon = { FixedIcon(painter = painterResource(R.drawable.function)) }
 ) {
-    val (typeExpanded, onTypeExpandedChange) = remember { mutableStateOf(false) }
-    val (hashExpanded, onHashExpandedChange) = remember { mutableStateOf(false) }
+    val [typeExpanded, onTypeExpandedChange] = remember { mutableStateOf(false) }
+    val [hashExpanded, onHashExpandedChange] = remember { mutableStateOf(false) }
 
     EnumTextField(
         value = type.value,

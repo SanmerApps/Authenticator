@@ -33,8 +33,8 @@ data class AuthProperties(
             properties: List<Pair<AuthProperty.Key, String>>
         ) = AuthProperties(
             auth = auth,
-            properties = properties.map { (key, value) ->
-                AuthProperty(authId = auth.id, key = key, value = value)
+            properties = properties.map { (first, second) ->
+                AuthProperty(authId = auth.id, key = first, value = second)
             }
         )
     }

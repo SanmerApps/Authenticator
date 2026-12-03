@@ -83,7 +83,7 @@ fun ExportScreen(
 
             items(
                 items = viewModel.list
-            ) { (auth, otp) ->
+            ) { [auth, otp] ->
                 otp.onSuccess {
                     AuthItem(
                         auth = auth.auth,

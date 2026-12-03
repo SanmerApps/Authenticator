@@ -41,10 +41,12 @@ class TrashViewModel(
 
     fun isSelected(auth: Auth) = _selected.contains(auth.id)
 
-    fun pick(auth: Auth) = if (isSelected(auth)) {
-        _selected.remove(auth.id)
-    } else {
-        _selected.add(auth.id)
+    fun pick(auth: Auth) {
+        if (isSelected(auth)) {
+            _selected.remove(auth.id)
+        } else {
+            _selected.add(auth.id)
+        }
     }
 
     fun clearSelected() {
@@ -53,22 +55,14 @@ class TrashViewModel(
 
     fun restore() {
         viewModelScope.launch {
-            _selected.forEach { authId ->
-                runCatching {
-                    dbRepository.trash(authId, INSTANT_ZERO)
-                }
-            }
+            _selected.forEach { authId -> dbRepository.trash(authId, INSTANT_ZERO) }
             clearSelected()
         }
     }
 
     fun delete() {
         viewModelScope.launch {
-            _selected.forEach { authId ->
-                runCatching {
-                    dbRepository.delete(authId)
-                }
-            }
+            _selected.forEach { authId -> dbRepository.delete(authId) }
             clearSelected()
         }
     }

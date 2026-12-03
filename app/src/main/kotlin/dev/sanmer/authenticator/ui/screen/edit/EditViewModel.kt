@@ -119,28 +119,20 @@ class EditViewModel(
 
     fun trash() {
         viewModelScope.launch {
-            runCatching {
-                runCatching {
-                    dbRepository.trash(authId, timeRepository.now())
-                }
-            }
+            dbRepository.trash(authId, timeRepository.now())
         }
     }
 
     fun restore() {
         viewModelScope.launch {
-            runCatching {
-                dbRepository.trash(authId, INSTANT_ZERO)
-            }
+            dbRepository.trash(authId, INSTANT_ZERO)
         }
     }
 
     fun delete(onBack: () -> Unit = {}) {
         viewModelScope.launch {
-            runCatching {
-                dbRepository.delete(authId)
-                onBack()
-            }
+            dbRepository.delete(authId)
+            onBack()
         }
     }
 

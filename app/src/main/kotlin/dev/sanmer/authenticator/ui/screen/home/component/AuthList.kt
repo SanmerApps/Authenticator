@@ -28,8 +28,8 @@ fun AuthList(
 ) {
     items(
         items = list,
-        key = { (auth, _) -> auth.id }
-    ) { (auth, otp) ->
+        key = { [auth] -> auth.id }
+    ) { [auth, otp] ->
         AuthItem(
             auth = auth,
             otp = otp,

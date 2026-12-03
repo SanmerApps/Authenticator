@@ -55,10 +55,12 @@ class ExportViewModel(
 
     fun isSelected(auth: AuthProperties) = _selected.contains(auth)
 
-    fun pick(auth: AuthProperties) = if (isSelected(auth)) {
-        _selected.remove(auth)
-    } else {
-        _selected.add(auth)
+    fun pick(auth: AuthProperties) {
+        if (isSelected(auth)) {
+            _selected.remove(auth)
+        } else {
+            _selected.add(auth)
+        }
     }
 
     fun clear() {
@@ -169,11 +171,7 @@ class ExportViewModel(
 
     fun dbExport() {
         viewModelScope.launch {
-            _selected.forEach { auth ->
-                runCatching {
-                    dbRepository.upsert(auth)
-                }
-            }
+            _selected.forEach { auth -> dbRepository.upsert(auth) }
             _selected.clear()
         }
     }

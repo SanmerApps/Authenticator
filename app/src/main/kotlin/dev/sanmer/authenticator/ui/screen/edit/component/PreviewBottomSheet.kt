@@ -61,7 +61,7 @@ fun PreviewBottomSheet(
             .padding(15.dp),
         verticalArrangement = Arrangement.spacedBy(15.dp)
     ) {
-        preview.onSuccess { (auth, otp) ->
+        preview.onSuccess { [auth, otp] ->
             AuthItem(
                 auth = auth.auth,
                 otp = otp

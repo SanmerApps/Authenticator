@@ -74,11 +74,9 @@ class MainViewModel(
 
     fun decryptByBiometric(key: String) {
         viewModelScope.launch {
-            runCatching {
-                val key = SessionKey.decryptKeyByBiometric(key.decodeBase64())
-                dbRepository.setSessionKey(key)
-                isEncrypted = true
-            }
+            val key = SessionKey.decryptKeyByBiometric(key.decodeBase64())
+            dbRepository.setSessionKey(key)
+            isEncrypted = true
         }
     }
 
