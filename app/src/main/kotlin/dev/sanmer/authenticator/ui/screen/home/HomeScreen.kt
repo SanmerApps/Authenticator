@@ -1,11 +1,8 @@
 package dev.sanmer.authenticator.ui.screen.home
 
 import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.animation.scaleIn
-import androidx.compose.animation.scaleOut
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -23,6 +20,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.TopAppBarScrollBehavior
+import androidx.compose.material3.animateFloatingActionButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -66,10 +64,19 @@ fun HomeScreen(
             )
         },
         floatingActionButton = {
-            ActionButton(
+            FloatingActionButton(
                 onClick = { goTo(Screen.Edit()) },
-                visible = isScrollingUp,
-            )
+                shape = CircleShape,
+                modifier = Modifier.animateFloatingActionButton(
+                    visible = isScrollingUp,
+                    alignment = Alignment.BottomEnd
+                )
+            ) {
+                Icon(
+                    painter = painterResource(R.drawable.plus),
+                    contentDescription = null
+                )
+            }
         }
     ) { contentPadding ->
         viewModel.data.onSuccess { list ->
@@ -137,23 +144,3 @@ private fun TopBar(
     },
     scrollBehavior = scrollBehavior
 )
-
-@Composable
-private fun ActionButton(
-    onClick: () -> Unit,
-    visible: Boolean = true
-) = AnimatedVisibility(
-    visible = visible,
-    enter = fadeIn() + scaleIn(),
-    exit = scaleOut() + fadeOut()
-) {
-    FloatingActionButton(
-        onClick = onClick,
-        shape = CircleShape
-    ) {
-        Icon(
-            painter = painterResource(R.drawable.plus),
-            contentDescription = null
-        )
-    }
-}

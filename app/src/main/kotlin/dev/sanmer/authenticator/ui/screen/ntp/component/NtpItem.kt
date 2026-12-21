@@ -38,7 +38,7 @@ import java.net.SocketTimeoutException
 import kotlin.time.Duration
 import kotlin.time.DurationUnit
 
-private fun Ntp.brand() = when (this) {
+fun Ntp.brand() = when (this) {
     Ntp.Custom -> R.drawable.hourglass
     Ntp.Alibaba -> dev.sanmer.brand.R.drawable.brand_aliyun
     Ntp.Apple -> dev.sanmer.brand.R.drawable.brand_apple

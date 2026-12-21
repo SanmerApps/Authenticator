@@ -15,7 +15,9 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.TopAppBarScrollBehavior
+import androidx.compose.material3.animateFloatingActionButton
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.res.painterResource
@@ -54,10 +56,19 @@ fun TrashScreen(
             )
         },
         floatingActionButton = {
-            ActionButton(
+            FloatingActionButton(
                 onClick = viewModel::restore,
-                visible = viewModel.isPick
-            )
+                shape = CircleShape,
+                modifier = Modifier.animateFloatingActionButton(
+                    visible = viewModel.isPick,
+                    alignment = Alignment.BottomEnd
+                )
+            ) {
+                Icon(
+                    painter = painterResource(R.drawable.arrow_counter_clockwise),
+                    contentDescription = null
+                )
+            }
         }
     ) { contentPadding ->
         viewModel.data.onSuccess { list ->
@@ -121,23 +132,3 @@ private fun TopBar(
     },
     scrollBehavior = scrollBehavior
 )
-
-@Composable
-private fun ActionButton(
-    onClick: () -> Unit,
-    visible: Boolean = true
-) = AnimatedVisibility(
-    visible = visible,
-    enter = fadeIn() + scaleIn(),
-    exit = scaleOut() + fadeOut()
-) {
-    FloatingActionButton(
-        onClick = onClick,
-        shape = CircleShape
-    ) {
-        Icon(
-            painter = painterResource(R.drawable.arrow_counter_clockwise),
-            contentDescription = null
-        )
-    }
-}

@@ -74,8 +74,12 @@ class SettingViewModel(
         viewModelScope.launch {
             val key = dbRepository.getSessionKey()
             if (key is SessionKey) {
-                val keyEncrypted = key.getKeyEncryptedByBiometric()
-                preferenceRepository.setKeyEncryptedByBiometric(keyEncrypted.encodeBase64())
+                runCatching {
+                    val keyEncrypted = key.getKeyEncryptedByBiometric()
+                    preferenceRepository.setKeyEncryptedByBiometric(keyEncrypted.encodeBase64())
+                }.onFailure {
+                    Log.w(TAG, "setupBiometric", it)
+                }
             }
         }
     }

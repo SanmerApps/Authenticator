@@ -75,7 +75,7 @@ class ExportViewModel(
             val stream = cr.openInputStream(uri) ?: return@launch
             source = loadData {
                 val elements = when (input.typeValue) {
-                    Input.Type.Json -> {
+                    Input.Type.JSON -> {
                         val set = stream.use(AuthSet::decodeFromJson)
                         val password = input.passwordValue
                         val key = if (password.isNotEmpty()) {
@@ -97,7 +97,7 @@ class ExportViewModel(
                         }
                     }
 
-                    Input.Type.Uri -> {
+                    Input.Type.URIs -> {
                         val set = stream.use(AuthSet::decodeFromUri)
                         set.map { auth ->
                             auth to runCatching {
@@ -124,7 +124,7 @@ class ExportViewModel(
             val stream = cr.openOutputStream(uri) ?: return@launch
             runCatching {
                 when (input.typeValue) {
-                    Input.Type.Json -> {
+                    Input.Type.JSON -> {
                         val password = input.passwordValue
                         val key = if (password.isNotEmpty()) {
                             PasswordKey.new(password)
@@ -137,7 +137,7 @@ class ExportViewModel(
                         stream.use(set::encodeToJson)
                     }
 
-                    Input.Type.Uri -> {
+                    Input.Type.URIs -> {
                         val set = _selected.toAuthSet()
                         stream.use(set::encodeToUri)
                     }
@@ -184,7 +184,7 @@ class ExportViewModel(
         constructor(
             password: String = "",
             hidden: Boolean = true,
-            type: Type = Type.Json
+            type: Type = Type.JSON
         ) : this(
             password = TextFieldState(password),
             hidden = mutableStateOf(hidden),
@@ -195,8 +195,8 @@ class ExportViewModel(
         var typeValue by type
 
         enum class Type(val mimeType: String) {
-            Json("application/json"),
-            Uri("text/plain")
+            JSON("application/json"),
+            URIs("text/plain")
         }
     }
 

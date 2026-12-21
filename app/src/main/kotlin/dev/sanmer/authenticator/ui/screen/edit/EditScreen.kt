@@ -2,7 +2,6 @@ package dev.sanmer.authenticator.ui.screen.edit
 
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedContentScope
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.SharedTransitionScope
 import androidx.compose.animation.SharedTransitionScope.ResizeMode.Companion.scaleToBounds
 import androidx.compose.animation.core.Spring
@@ -32,6 +31,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.TopAppBarScrollBehavior
+import androidx.compose.material3.animateFloatingActionButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -78,6 +78,7 @@ private fun SharedTransitionScope.EditContent(
     goBack: () -> Unit,
     animatedContentScope: AnimatedContentScope
 ) {
+    val keyboardController = LocalSoftwareKeyboardController.current
     val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior()
 
     @OptIn(ExperimentalMaterial3Api::class)
@@ -108,12 +109,29 @@ private fun SharedTransitionScope.EditContent(
             )
         },
         floatingActionButton = {
-            ActionButton(
-                isTrashed = viewModel.isTrashed,
-                onRestore = viewModel::restore,
-                onSave = { viewModel.preview() },
-                visible = viewModel.input.isNotEmpty
-            )
+            FloatingActionButton(
+                onClick = {
+                    if (viewModel.isTrashed) {
+                        viewModel.restore()
+                    } else {
+                        keyboardController?.hide()
+                        viewModel.preview()
+                    }
+                },
+                shape = CircleShape,
+                modifier = Modifier.animateFloatingActionButton(
+                    visible = viewModel.input.isNotEmpty,
+                    alignment = Alignment.BottomEnd
+                )
+            ) {
+                Icon(
+                    painter = painterResource(
+                        if (viewModel.isTrashed) R.drawable.arrow_counter_clockwise
+                        else R.drawable.floppy_disk_back_fill
+                    ),
+                    contentDescription = null
+                )
+            }
         }
     ) { contentPadding ->
         Column(
@@ -155,7 +173,6 @@ private fun SharedTransitionScope.EditContent(
                 enabled = !viewModel.isTrashed
             )
 
-            val keyboardController = LocalSoftwareKeyboardController.current
             val density = LocalDensity.current
             val color = MaterialTheme.colorScheme.onSurface
             FilledTonalIconButton(
@@ -244,32 +261,3 @@ private fun TopBar(
     },
     scrollBehavior = scrollBehavior
 )
-
-@Composable
-private fun ActionButton(
-    isTrashed: Boolean,
-    onRestore: () -> Unit,
-    onSave: () -> Unit,
-    visible: Boolean = true
-) = AnimatedVisibility(
-    visible = visible,
-    enter = fadeIn() + scaleIn(),
-    exit = scaleOut() + fadeOut()
-) {
-    val keyboardController = LocalSoftwareKeyboardController.current
-    FloatingActionButton(
-        onClick = {
-            keyboardController?.hide()
-            if (isTrashed) onRestore() else onSave()
-        },
-        shape = CircleShape
-    ) {
-        Icon(
-            painter = painterResource(
-                if (isTrashed) R.drawable.arrow_counter_clockwise
-                else R.drawable.floppy_disk_back_fill
-            ),
-            contentDescription = null
-        )
-    }
-}

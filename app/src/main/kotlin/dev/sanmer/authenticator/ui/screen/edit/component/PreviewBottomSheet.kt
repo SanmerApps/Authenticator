@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
@@ -52,7 +53,7 @@ fun PreviewBottomSheet(
         style = MaterialTheme.typography.headlineSmall,
         modifier = Modifier
             .align(Alignment.CenterHorizontally)
-            .padding(top = 30.dp, bottom = 10.dp)
+            .padding(top = 30.dp, bottom = 15.dp)
     )
 
     Column(
@@ -75,7 +76,8 @@ fun PreviewBottomSheet(
                             onClose()
                         }
                 },
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier.fillMaxWidth(),
+                shapes = ButtonDefaults.shapes()
             ) {
                 Text(text = stringResource(R.string.token_save))
             }
@@ -94,7 +96,8 @@ fun PreviewBottomSheet(
                             onClose()
                         }
                 },
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier.fillMaxWidth(),
+                shapes = ButtonDefaults.shapes()
             ) {
                 Text(text = stringResource(R.string.token_close))
             }

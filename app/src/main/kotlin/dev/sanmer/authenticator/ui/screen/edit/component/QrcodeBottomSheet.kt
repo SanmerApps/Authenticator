@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
@@ -50,7 +51,7 @@ fun QrcodeBottomSheet(
         style = MaterialTheme.typography.headlineSmall,
         modifier = Modifier
             .align(Alignment.CenterHorizontally)
-            .padding(top = 30.dp, bottom = 10.dp)
+            .padding(top = 30.dp, bottom = 15.dp)
     )
 
     Column(
@@ -83,7 +84,8 @@ fun QrcodeBottomSheet(
             val scope = rememberCoroutineScope()
             Button(
                 onClick = { scope.launch { clipboard.setSensitiveText(content) } },
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier.fillMaxWidth(),
+                shapes = ButtonDefaults.shapes()
             ) {
                 Text(text = stringResource(R.string.token_copy))
             }
@@ -97,7 +99,8 @@ fun QrcodeBottomSheet(
 
             Button(
                 onClick = onClose,
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier.fillMaxWidth(),
+                shapes = ButtonDefaults.shapes()
             ) {
                 Text(text = stringResource(R.string.token_close))
             }

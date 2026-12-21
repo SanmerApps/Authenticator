@@ -12,7 +12,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
@@ -31,8 +31,6 @@ import dev.sanmer.authenticator.Const
 import dev.sanmer.authenticator.R
 import dev.sanmer.authenticator.crypto.BiometricKey
 import dev.sanmer.authenticator.datastore.compose.LocalPreference
-import dev.sanmer.authenticator.ui.ktx.bottomWith
-import dev.sanmer.authenticator.ui.ktx.topWith
 import dev.sanmer.authenticator.ui.screen.Screen
 import dev.sanmer.authenticator.ui.screen.ntp.component.name
 import dev.sanmer.authenticator.ui.screen.setting.SettingViewModel.BottomSheet
@@ -84,6 +82,7 @@ fun SettingScreen(
                 title = stringResource(R.string.setting_security)
             ) {
                 SettingItem(
+                    shapes = ListItemDefaults.segmentedShapes(0, 3),
                     onClick = { viewModel.bottomSheet = BottomSheet.Password },
                     title = stringResource(R.string.setting_password),
                     value = stringResource(
@@ -98,11 +97,11 @@ fun SettingScreen(
                             ),
                             contentDescription = null
                         )
-                    },
-                    shape = with(MaterialTheme.shapes) { large bottomWith extraSmall }
+                    }
                 )
 
                 if (preference.isEncrypted && BiometricKey.isInitialized) SettingItem(
+                    shapes = ListItemDefaults.segmentedShapes(1, 3),
                     onClick = if (preference.isBiometric) {
                         viewModel::removeBiometric
                     } else {
@@ -125,6 +124,7 @@ fun SettingScreen(
                 )
 
                 SettingItem(
+                    shapes = ListItemDefaults.segmentedShapes(2, 3),
                     onClick = { viewModel.setSecureWindow(!preference.secureWindow) },
                     title = stringResource(R.string.setting_prevent_screenshot),
                     value = stringResource(R.string.setting_prevent_screenshot_desc),
@@ -139,8 +139,7 @@ fun SettingScreen(
                             checked = preference.secureWindow,
                             onCheckedChange = null
                         )
-                    },
-                    shape = with(MaterialTheme.shapes) { large topWith extraSmall }
+                    }
                 )
             }
 
@@ -148,10 +147,11 @@ fun SettingScreen(
                 title = stringResource(R.string.setting_database)
             ) {
                 SettingItem(
-                    onClick = { goTo(Screen.Trash) },
+                    shapes = ListItemDefaults.segmentedShapes(0, 3),
+                    onClick = { if (viewModel.isTrashNotEmpty) goTo(Screen.Trash) },
                     title = stringResource(R.string.trash_title),
-                    value = if (viewModel.isTrashNotEmpty) viewModel.trashed.toString()
-                    else stringResource(R.string.trash_empty),
+                    value = if (viewModel.isTrashNotEmpty)
+                        viewModel.trashed.toString() else stringResource(R.string.trash_empty),
                     leadingIcon = {
                         Icon(
                             painter = painterResource(
@@ -166,12 +166,11 @@ fun SettingScreen(
                             painter = painterResource(R.drawable.caret_right),
                             contentDescription = null
                         )
-                    },
-                    enabled = viewModel.isTrashNotEmpty,
-                    shape = with(MaterialTheme.shapes) { large bottomWith extraSmall }
+                    }
                 )
 
                 SettingItem(
+                    shapes = ListItemDefaults.segmentedShapes(2, 3),
                     onClick = { goTo(Screen.Export) },
                     title = stringResource(R.string.setting_import_export),
                     value = stringResource(R.string.setting_import_export_desc),
@@ -186,8 +185,7 @@ fun SettingScreen(
                             painter = painterResource(R.drawable.caret_right),
                             contentDescription = null
                         )
-                    },
-                    shape = with(MaterialTheme.shapes) { large topWith extraSmall }
+                    }
                 )
             }
 
@@ -195,6 +193,7 @@ fun SettingScreen(
                 title = stringResource(R.string.setting_other)
             ) {
                 SettingItem(
+                    shapes = ListItemDefaults.segmentedShapes(0, 3),
                     onClick = { goTo(Screen.Ntp) },
                     title = stringResource(R.string.ntp_title),
                     value = preference.ntp.name(),
@@ -209,11 +208,11 @@ fun SettingScreen(
                             painter = painterResource(R.drawable.caret_right),
                             contentDescription = null
                         )
-                    },
-                    shape = with(MaterialTheme.shapes) { large bottomWith extraSmall }
+                    }
                 )
 
                 SettingItem(
+                    shapes = ListItemDefaults.segmentedShapes(2, 3),
                     onClick = { goTo(Screen.Brand) },
                     title = stringResource(R.string.setting_brand),
                     value = Brand.entries.size.toString(),
@@ -228,8 +227,7 @@ fun SettingScreen(
                             painter = painterResource(R.drawable.caret_right),
                             contentDescription = null
                         )
-                    },
-                    shape = with(MaterialTheme.shapes) { large topWith extraSmall }
+                    }
                 )
             }
         }

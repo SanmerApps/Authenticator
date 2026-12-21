@@ -11,12 +11,12 @@ import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.TextObfuscationMode
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedSecureTextField
 import androidx.compose.material3.SheetState
 import androidx.compose.material3.SheetValue
@@ -68,7 +68,7 @@ fun PasswordBottomSheet(
         style = MaterialTheme.typography.headlineSmall,
         modifier = Modifier
             .align(Alignment.CenterHorizontally)
-            .padding(top = 30.dp, bottom = 10.dp)
+            .padding(top = 30.dp, bottom = 15.dp)
     )
 
     Column(
@@ -112,8 +112,8 @@ fun PasswordBottomSheet(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(15.dp)
         ) {
-            if (preference.isEncrypted) {
-                OutlinedButton(
+            if (preference.isEncrypted) if (isEmpty) {
+                Button(
                     onClick = {
                         scope.launch { sheetState.hide() }
                             .invokeOnCompletion {
@@ -121,12 +121,16 @@ fun PasswordBottomSheet(
                                 onRemove()
                             }
                     },
-                    enabled = isEmpty,
-                    modifier = Modifier.weight(1f)
+                    modifier = Modifier.weight(1f),
+                    shapes = ButtonDefaults.shapes(),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = MaterialTheme.colorScheme.errorContainer,
+                        contentColor = MaterialTheme.colorScheme.onErrorContainer
+                    )
                 ) {
                     Text(text = stringResource(R.string.setting_password_remove))
                 }
-
+            } else {
                 Button(
                     onClick = {
                         scope.launch { sheetState.hide() }
@@ -135,8 +139,8 @@ fun PasswordBottomSheet(
                                 onChange()
                             }
                     },
-                    enabled = !isEmpty,
-                    modifier = Modifier.weight(1f)
+                    modifier = Modifier.weight(1f),
+                    shapes = ButtonDefaults.shapes()
                 ) {
                     Text(text = stringResource(R.string.setting_password_change))
                 }
@@ -150,7 +154,8 @@ fun PasswordBottomSheet(
                             }
                     },
                     enabled = !isEmpty,
-                    modifier = Modifier.weight(1f)
+                    modifier = Modifier.weight(1f),
+                    shapes = ButtonDefaults.shapes()
                 ) {
                     Text(text = stringResource(R.string.token_save))
                 }

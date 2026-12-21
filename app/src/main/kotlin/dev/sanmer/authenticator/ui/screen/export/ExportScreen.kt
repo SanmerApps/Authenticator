@@ -1,11 +1,6 @@
 package dev.sanmer.authenticator.ui.screen.export
 
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateContentSize
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.scaleIn
-import androidx.compose.animation.scaleOut
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.plus
@@ -21,6 +16,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.TopAppBarScrollBehavior
+import androidx.compose.material3.animateFloatingActionButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -54,11 +50,22 @@ fun ExportScreen(
             )
         },
         floatingActionButton = {
-            ActionButton(
+            FloatingActionButton(
                 onClick = if (viewModel.isEmpty) viewModel::dbImport else viewModel::dbExport,
-                isSave = !viewModel.isEmpty,
-                visible = isScrollingUp && (viewModel.isEmpty || viewModel.isExternal)
-            )
+                shape = CircleShape,
+                modifier = Modifier.animateFloatingActionButton(
+                    visible = (viewModel.isEmpty || viewModel.isExternal) && isScrollingUp,
+                    alignment = Alignment.BottomEnd
+                )
+            ) {
+                Icon(
+                    painter = painterResource(
+                        if (viewModel.isEmpty) R.drawable.arrow_bend_right_up
+                        else R.drawable.floppy_disk_back_fill
+                    ),
+                    contentDescription = null
+                )
+            }
         }
     ) { contentPadding ->
         LazyColumn(
@@ -139,27 +146,3 @@ private fun TopBar(
     },
     scrollBehavior = scrollBehavior
 )
-
-@Composable
-private fun ActionButton(
-    onClick: () -> Unit,
-    isSave: Boolean,
-    visible: Boolean = true
-) = AnimatedVisibility(
-    visible = visible,
-    enter = fadeIn() + scaleIn(),
-    exit = scaleOut() + fadeOut()
-) {
-    FloatingActionButton(
-        onClick = onClick,
-        shape = CircleShape
-    ) {
-        Icon(
-            painter = painterResource(
-                if (isSave) R.drawable.floppy_disk_back_fill
-                else R.drawable.arrow_bend_right_up
-            ),
-            contentDescription = null
-        )
-    }
-}
