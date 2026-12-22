@@ -1,5 +1,5 @@
 [versions]
-versionName = "1.0.3"
+versionName = "1.0.4"
 compileSdk = "37.2"
 targetSdk = "37"
 minSdk = "30"
