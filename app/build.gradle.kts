@@ -55,10 +55,6 @@ android {
             }
         }
 
-        debug {
-            applicationIdSuffix = ".debug"
-        }
-
         all {
             signingConfig = releaseSigning
         }
