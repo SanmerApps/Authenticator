@@ -10,7 +10,6 @@ plugins {
     alias(libs.plugins.ksp)
 }
 
-val baseVersionName = libs.versions.versionName.get()
 val gitCommitTag = gitCommitTag()
 val gitCommitSha = gitCommitSha()
 val gitCommitNum = gitCommitNum()
@@ -20,9 +19,11 @@ android {
 
     defaultConfig {
         applicationId = namespace
-        versionName = baseVersionName + if (gitCommitTag.isEmpty()) ".$gitCommitSha" else ""
+        versionName = libs.versions.versionName.get().let { versionName ->
+            if (gitCommitTag.isEmpty()) "$versionName.$gitCommitSha" else versionName
+        }
         versionCode = gitCommitNum
-        ndk.abiFilters += listOf("arm64-v8a", "x86_64")
+        ndk.abiFilters += setOf("arm64-v8a", "x86_64")
     }
 
     buildFeatures {

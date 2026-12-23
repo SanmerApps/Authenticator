@@ -20,7 +20,7 @@ interface AuthDao {
     @Query("SELECT * FROM Auth WHERE trashedAt = 0")
     suspend fun getUntrashedAuthProperties(): List<AuthProperties>
 
-    @Query("SELECT * FROM AuthProperty WHERE key IN (:key)")
+    @Query("SELECT * FROM AuthProperty WHERE `key` IN (:key)")
     suspend fun getProperties(vararg key: AuthProperty.Key): List<AuthProperty>
 
     @Transaction
