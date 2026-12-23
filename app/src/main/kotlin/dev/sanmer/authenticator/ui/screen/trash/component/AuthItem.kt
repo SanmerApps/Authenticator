@@ -26,7 +26,7 @@ import dev.sanmer.authenticator.database.model.Auth
 import dev.sanmer.authenticator.ui.component.LabelText
 import dev.sanmer.authenticator.ui.ktx.surface
 import dev.sanmer.brand.Brand
-import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
 import kotlinx.datetime.format
 import kotlinx.datetime.toLocalDateTime
 
@@ -55,7 +55,7 @@ fun AuthItem(
 ) {
     val brand = remember(auth.id) { Brand.valueOfOrNull(auth.issuer) }
     val trashedAt = remember(auth.id) {
-        auth.trashedAt.toLocalDateTime(TimeZone.currentSystemDefault())
+        auth.trashedAt.toLocalDateTime(TimeZoneContext.System.currentTimeZone())
             .format(DATETIME_DISPLAY)
     }
 
