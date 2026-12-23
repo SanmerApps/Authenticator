@@ -28,7 +28,7 @@ import dev.sanmer.auth.ntp.NtpMessage
 import dev.sanmer.authenticator.Const.DATETIME_DISPLAY
 import dev.sanmer.authenticator.datastore.model.Ntp
 import dev.sanmer.authenticator.ui.ktx.bottom
-import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
 import kotlinx.datetime.format
 import kotlinx.datetime.toLocalDateTime
 
@@ -117,7 +117,7 @@ fun NtpMessageBottomSheet(
             shapes = ListItemDefaults.segmentedShapes(2, 3),
             name = "Reference Timestamp",
             value = message.referenceTimestamp
-                .toLocalDateTime(TimeZone.currentSystemDefault())
+                .toLocalDateTime(TimeZoneContext.System.currentTimeZone())
                 .format(DATETIME_DISPLAY)
         )
     }

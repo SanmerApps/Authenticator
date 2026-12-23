@@ -20,7 +20,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
-import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
 import kotlinx.datetime.format
 import kotlinx.datetime.toLocalDateTime
 
@@ -33,7 +33,7 @@ class HomeViewModel(
 
     val time = timeRepository.now
         .map {
-            it.toLocalDateTime(TimeZone.currentSystemDefault()).time
+            it.toLocalDateTime(TimeZoneContext.System.currentTimeZone()).time
                 .format(TIME_DISPLAY)
         }
 

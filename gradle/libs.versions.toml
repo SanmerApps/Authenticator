@@ -24,7 +24,7 @@ koin = "4.2.2"
 koinPlugin = "1.2.4"
 kotlin = "2.5.0"
 kotlinxCoroutines = "1.11.0"
-kotlinxDatetime = "0.8.0"
+kotlinxDatetime = "0.9.1"
 kotlinxSerialization = "1.13.0"
 ksp = "2.3.16"
 
